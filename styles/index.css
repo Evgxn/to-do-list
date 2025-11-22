@@ -1,0 +1,49 @@
+@import url("reset.css");
+@import url("input.css");
+@import url("button.css");
+@import url("form.css");
+@import url("task.css");
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background-color: #0d0714;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 25px 15px;
+  height: 100%; 
+  max-width: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+.header__form {
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: auto;
+}
+
+.content__title {
+  color: white;
+}
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}

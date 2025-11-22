@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>to-do-list</title>
+    <link rel="stylesheet" href="./styles/index.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="header">
+        <form class="header__form form" id="taskForm">
+          <input class="form__input input" id="createTask" placeholder="Add a new task" />
+          <button class="form__button button">
+            <svg width="22" height="22">
+              <use href="./assets/sprite.svg#plus"></use>
+            </svg>
+          </button>
+        </form>
+      </header>
+      <main class="content">
+        <div class="content__list">
+          <div id="tasks">
+            <legend class="content__title">Tasks to do</legend>
+          </div>
+          <div id="taskDone">
+            <legend class="content__title">Done</legend>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./scripts/index.js" type="module"></script>
+  </body>
+</html>

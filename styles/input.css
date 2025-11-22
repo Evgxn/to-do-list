@@ -1,0 +1,10 @@
+.input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid hsl(266, 67%, 26%);
+  font-size: 18px;
+  line-height: 22px;
+  color: #777777;
+  background-color: #15101c;
+}
