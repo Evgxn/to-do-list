@@ -1,7 +1,5 @@
 function getTemplate({ id, title, isCompleted }) {
-  return `
-        
-          <div id="${id}" ${
+  return `<div id="${id}" ${
     isCompleted == false
       ? `class="content__task task"`
       : `class="content__task task task_completed"`

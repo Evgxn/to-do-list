@@ -41,3 +41,21 @@
 .task__button svg {
   pointer-events: none;
 }
+
+#tasks:empty {
+  padding: 10px;
+}
+
+#tasks:empty:before {
+  content: "Empty";
+  color: white;
+}
+
+#taskDone:empty {
+  padding: 10px;
+}
+
+#taskDone:empty::before {
+  content: "Empty";
+  color: white;
+}

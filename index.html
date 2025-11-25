@@ -10,7 +10,12 @@
     <div class="wrapper">
       <header class="header">
         <form class="header__form form" id="taskForm">
-          <input class="form__input input" id="createTask" placeholder="Add a new task" />
+          <input
+            class="form__input input"
+            id="createTask"
+            placeholder="Add a new task"
+            required
+          />
           <button class="form__button button">
             <svg width="22" height="22">
               <use href="./assets/sprite.svg#plus"></use>
@@ -20,11 +25,13 @@
       </header>
       <main class="content">
         <div class="content__list">
-          <div id="tasks">
-            <legend class="content__title">Tasks to do</legend>
+          <div>
+            <legend class="content__title">Tasks to do - 0</legend>
+            <div id="tasks"></div>
           </div>
-          <div id="taskDone">
-            <legend class="content__title">Done</legend>
+          <div>
+            <legend class="content__title">Done - 0</legend>
+            <div id="taskDone"></div>
           </div>
         </div>
       </main>

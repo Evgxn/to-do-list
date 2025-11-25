@@ -15,7 +15,10 @@ taskForm.addEventListener("submit", (event) => {
   createTask.value = "";
 
   const item = Storage.taskList.append(task);
+
   insertTemplate($tasks, getTemplate(item));
+
+  updateTasksCounter();
 });
 
 $tasks.addEventListener("click", (event) => {
@@ -23,15 +26,28 @@ $tasks.addEventListener("click", (event) => {
 
   if (event.target.classList.contains("delete")) {
     task.remove();
+
     Storage.taskList.delete(task.id);
   }
   if (event.target.classList.contains("complete")) {
     task.remove();
+
     const item = Storage.taskList.edit(task.id);
 
     insertTemplate($taskDone, getTemplate(item));
   }
+
+  updateTasksCounter();
+  updateCompletedTasksCounter();
 });
+
+function updateTasksCounter() {
+  $tasks.parentElement.firstElementChild.innerHTML = `Tasks to do - ${$tasks.children.length}`;
+}
+
+function updateCompletedTasksCounter() {
+  $taskDone.parentElement.firstElementChild.innerHTML = `Done - ${$taskDone.children.length}`;
+}
 
 function insertTemplate(to, template) {
   to.insertAdjacentHTML("beforeend", template);
@@ -40,13 +56,14 @@ function insertTemplate(to, template) {
 function run() {
   const data = Storage.taskList.get();
 
-  console.log(data);
-
   data.forEach((item) =>
     item.isCompleted == false
       ? insertTemplate($tasks, getTemplate(item))
       : insertTemplate($taskDone, getTemplate(item))
   );
+
+  updateTasksCounter();
+  updateCompletedTasksCounter();
 }
 
 window.addEventListener("load", run);
